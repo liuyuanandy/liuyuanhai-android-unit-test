@@ -1,0 +1,27 @@
+test目录单元测试-要点
+1.打印日志使用 `println` / `System.out.println`，不要用 `android.util.Log`
+2.运行 ,点击函数->鼠标右键->run/debug
+、、、、、、、、、、、、、、、、、、、、、、、、
+androidTest目录单元测试-要点
+1.打印日志使用 `android.util.Log`
+2.运行 ,点击函数->鼠标右键->run/debug
+
+# 运行所有 androidTest
+./gradlew connectedDebugAndroidTest
+
+# 或只跑某个类
+./gradlew connectedDebugAndroidTest --tests "com.liuyuanhai.unittest.MainActivityTest"
+、、、、、、、、、、、、、、、、、、、、、、、、
+test目录和androidTest目录的单元测试区别：
+1.前者不需要真机/模拟器，后者需要。
+2.前者不需要安装apk,后者需要。
+3.不能使用android api,后者可以使用。
+4.前者速度快，后者会比较慢。
+5.前者测：纯逻辑、算法、ViewModel、Mock 后的数据层，后者测：UI 交互、生命周期、数据库、系统服务、真实集成
+6.前者依赖配置testImplementation(...)，后者androidTestImplementation(...)
+7.前者运行命令:   `./gradlew test` / `testDebugUnitTest`，后者:   ./gradlew connectedAndroidTest
+8.日志去向`ystem.out` → 控制台/测试报告，后者`android.util.Log` → Logcat
+
+
+
+
